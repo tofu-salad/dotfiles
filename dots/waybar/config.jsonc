@@ -22,7 +22,7 @@
                 "interval": "once",
                 "tooltip": false,
                 "size": 18,
-                "on-click": "rofi -show drun -location 1"
+                "on-click": "fuzzel --anchor top-left --width 30"
         },
         "image#power": {
                 "exec": "$HOME/.config/waybar/scripts/power-icon.sh",

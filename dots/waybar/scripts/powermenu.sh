@@ -6,7 +6,8 @@ choice=$(
         {
                 printf 'Logout\0icon\x1f%s\n' "$dir/log-out.png"
                 printf 'Shutdown\0icon\x1f%s\n' "$dir/power.png"
-        } | rofi -dmenu -i -p "Power" -show-icons -theme $HOME/.config/rofi/power.rasi
+        } | fuzzel --dmenu --hide-prompt --lines 2 --width 20 --minimal-lines \
+                --anchor top-right
 )
 
 case "$choice" in

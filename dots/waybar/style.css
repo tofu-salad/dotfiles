@@ -5,9 +5,9 @@
 }
 
 window#waybar {
-        background: rgba(0, 0, 0, 1);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-        color: white;
+        background: #161616;
+        border-bottom: 1px solid #393939;
+        color: #f4f4f4;
 }
 
 button:hover {
@@ -18,19 +18,21 @@ button:hover {
 #workspaces button {
         padding: 0;
         background-color: transparent;
-        color: rgba(255, 255, 255, 0.5);
+        color: #8d8d8d;
         border: 1px solid transparent;
 }
 
 #workspaces button.focused, #workspaces button.active {
-        color: white;
+        color: #f4f4f4;
+        border-bottom: 2px solid #4589ff;
+}
+
+#workspaces button.urgent {
+        color: #fa4d56;
 }
 
 #workspaces button:hover {
-        background: transparent;
-        border-top-color: rgba(255, 255, 255, 0.5);
-        border-left-color: rgba(255, 255, 255, 0.5);
-        border-right-color: rgba(255, 255, 255, 0.5);
+        background: #262626;
 }
 
 #image.power {
@@ -42,10 +44,10 @@ button:hover {
 }
 
 tooltip {
-        background: rgba(0, 0, 0, 1);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: #262626;
+        border: 1px solid #525252;
 }
 
 tooltip label {
-        color: white;
+        color: #f4f4f4;
 }

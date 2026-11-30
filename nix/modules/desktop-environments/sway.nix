@@ -12,30 +12,48 @@ in
 {
   options.desktop.sway.enable = mkEnableOption "Sway";
   config = mkIf cfg.enable {
-    display.manager = "sddm";
+    display.manager = "greetd";
     programs.sway = {
       enable = true;
       wrapperFeatures.gtk = true;
+      extraPackages = with pkgs; [
+      	adwaita-icon-theme
+	gnome-themes-extra
+      ];
     };
+
     environment.systemPackages = with pkgs; [
+      wl-clipboard
+      fuzzel
       mako
-      rofi
       waybar
       swaybg
+      # screenshots
+      grim
+      slurp
+      sway-contrib.grimshot
+      ghostty
     ];
 
-    systemd.user.services.swaybg = {
-      description = "hyprpaper";
-      wantedBy = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      serviceConfig = {
-        ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i '%h/Pictures/wallpapers/minu-phone.png'";
-        Restart = "on-failure";
-      };
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services = {
+    	greetd.enableGnomeKeyring = true;
+	swaylock.enableGnomeKeyring = true;
     };
+
     fonts.packages = with pkgs; [
-      adwaita-fonts
+    	ibm-plex
     ];
+
+    # screen sharing
+    xdg.portal = {
+    	enable = true;
+	wlr.enable = true;
+    };
+    services.pipewire = {
+    	enable = true;
+	alsa.enable = true;
+	pulse.enable = true;
+    };
   };
 }

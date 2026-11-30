@@ -8,8 +8,8 @@ on-button-right=dismiss
 on-touch=dismiss
 on-notify=none
 
-font=monospace 10
-background-color=#000000FF
+font=IBM Plex Mono 10
+background-color=#161616FF
 text-color=#FFFFFFFF
 width=300
 height=100

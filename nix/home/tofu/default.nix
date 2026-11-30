@@ -20,6 +20,7 @@ let
     "sway"
     "swaylock"
     "waybar"
+    "fuzzel"
   ];
 
   files = [

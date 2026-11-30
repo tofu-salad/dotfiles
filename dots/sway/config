@@ -1,14 +1,14 @@
-set $mod Mod1
+set $mod Mod4
 
 set $left h
 set $down j
 set $up k
 set $right l
 
-set $term foot
-set $menu rofi -show drun
+set $term ghostty
+set $menu fuzzel
 
-output Virtual-1 resolution 1440x960 position 0,0
+output * resolution 1600x900 position 0,0 bg #161616 solid_color
 
 bindsym $mod+Return exec $term
 bindsym $mod+q kill
@@ -25,9 +25,24 @@ bindsym $mod+$up focus up
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
 
-gaps outer 4
-gaps inner 4
-
 bar {
         swaybar_command waybar
 }
+
+font pango:IBM Plex Mono 10
+default_border pixel 2
+titlebar_padding 8 4
+titlebar_border_thickness 2
+default_floating_border pixel 2
+hide_edge_borders smart
+
+gaps inner 8
+gaps outer 0
+smart_gaps on
+
+client.focused          #4589ff #262626 #f4f4f4 #4589ff #4589ff
+client.focused_inactive #393939 #262626 #c6c6c6 #393939 #393939
+client.unfocused        #393939 #262626 #8d8d8d #393939 #393939
+client.urgent           #fa4d56 #262626 #f4f4f4 #fa4d56 #fa4d56
+client.placeholder      #393939 #161616 #8d8d8d #393939 #393939
+client.background       #161616
