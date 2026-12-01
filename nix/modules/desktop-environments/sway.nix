@@ -22,6 +22,18 @@ in
       ];
     };
 
+    # Sway does not start systemd's graphical-session.target on its own, so
+    # services wanted by it (swaybg, swayidle, polkit agent) never start.
+    # UWSM imports the Wayland environment and starts the session targets.
+    programs.uwsm = {
+      enable = true;
+      waylandCompositors.sway = {
+        prettyName = "Sway";
+        comment = "Sway compositor managed by UWSM";
+        binPath = "/run/current-system/sw/bin/sway";
+      };
+    };
+
     environment.systemPackages = with pkgs; [
       ghostty
       wl-clipboard

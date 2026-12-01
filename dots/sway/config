@@ -1,10 +1,3 @@
-# NixOS ships /etc/sway/config.d/nixos.conf, which imports WAYLAND_DISPLAY
-# and SWAYSOCK into the systemd user manager and starts sway-session.target.
-# Starting that target pulls in graphical-session.target, which is what
-# activates the user services defined in nix/modules/desktop-environments/sway.nix
-# (swaybg, swayidle, polkit agent). Without this include none of them run.
-include /etc/sway/config.d/*
-
 set $mod Mod1
 
 set $left h
@@ -14,6 +7,7 @@ set $right l
 
 set $term ghostty
 set $menu fuzzel
+set $launch uwsm-app --
 
 output * resolution 1366x768
 
@@ -29,13 +23,13 @@ input type:keyboard {
     xkb_options "caps:escape"
 }
 
-bindsym $mod+Return exec $term
+bindsym $mod+Return exec $launch $term
 bindsym $mod+q kill
-bindsym $mod+d exec $menu
+bindsym $mod+d exec $launch $menu
 
 floating_modifier $mod normal
 bindsym $mod+Shift+c reload
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+e exec $launch swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
 # Move your focus around
 bindsym $mod+$left focus left
