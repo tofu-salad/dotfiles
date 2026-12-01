@@ -9,6 +9,11 @@ set $term ghostty
 set $menu fuzzel
 set $launch uwsm-app --
 
+# UWSM starts sway as a Type=notify systemd unit and waits for the Wayland
+# environment to be exported before it considers the session ready. Without
+# this it times out after 30s and drops back to greetd.
+exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
+
 output * resolution 1366x768
 
 input type:touchpad {
