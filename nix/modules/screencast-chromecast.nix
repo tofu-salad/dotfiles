@@ -113,10 +113,13 @@ let
         echo "Audio disabled; streaming with a silent audio track." >&2
       else
         sink="$(pactl get-default-sink 2>/dev/null || true)"
+        sources="$(pactl list short sources 2>/dev/null | awk '{ print $2 }')"
+        monitor=""
         if [[ -n "$sink" ]]; then
-          monitor="''${sink}.monitor"
-        else
-          monitor="$(pactl list short sources 2>/dev/null | awk '/\.monitor$/ { print $2; exit }')"
+          monitor="$(awk -v want="''${sink}.monitor" '$0 == want { print; exit }' <<< "$sources")"
+        fi
+        if [[ -z "$monitor" ]]; then
+          monitor="$(awk '/\.monitor$/ { print; exit }' <<< "$sources")"
         fi
         if [[ -n "''${monitor:-}" ]]; then
           audio_args=(-a "$monitor" -C aac)
