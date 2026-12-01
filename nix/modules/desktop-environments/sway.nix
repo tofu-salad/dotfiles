@@ -17,43 +17,88 @@ in
       enable = true;
       wrapperFeatures.gtk = true;
       extraPackages = with pkgs; [
-      	adwaita-icon-theme
-	gnome-themes-extra
+        adwaita-icon-theme
+        gnome-themes-extra
       ];
     };
 
     environment.systemPackages = with pkgs; [
+      ghostty
       wl-clipboard
       fuzzel
       mako
       waybar
       swaybg
+      nemo-with-extensions
       # screenshots
       grim
       slurp
       sway-contrib.grimshot
-      ghostty
     ];
+    services.gvfs.enable = true;
+    programs.dconf.enable = true;
 
     services.gnome.gnome-keyring.enable = true;
     security.pam.services = {
-    	greetd.enableGnomeKeyring = true;
-	swaylock.enableGnomeKeyring = true;
+      greetd.enableGnomeKeyring = true;
+      swaylock.enableGnomeKeyring = true;
     };
 
     fonts.packages = with pkgs; [
-    	ibm-plex
+      ibm-plex
     ];
 
     # screen sharing
     xdg.portal = {
-    	enable = true;
-	wlr.enable = true;
+      enable = true;
+      wlr.enable = true;
+      wlr.settings.screencast = {
+        chooser_type = "dmenu";
+        chooser_cmd = "${pkgs.fuzzel}/bin/fuzzel --dmenu --hide-prompt --lines 3 --width 30 --minimal-lines";
+      };
     };
     services.pipewire = {
-    	enable = true;
-	alsa.enable = true;
-	pulse.enable = true;
+      enable = true;
+      alsa.enable = true;
+      pulse.enable = true;
+    };
+
+    # services
+    systemd.user.services.swaybg = {
+      description = "wallpaper";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i '%h/Pictures/wallpapers/minu-phone.png'";
+        Restart = "on-failure";
+      };
+    };
+
+    systemd.user.services.swayidle = {
+      description = "swayidle";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${pkgs.swaylock}/bin/swaylock -f' timeout 600 'hyprctl dispatch dmps off' resume 'hyprctl dispatch dmps on' before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
+        Restart = "on-failure";
+      };
+    };
+
+    security.polkit.enable = true;
+    systemd.user.services.polkit-gnome-authentication-agent-1 = {
+      description = "polkit-gnome-authentication-agent-1";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+        Restart = "on-failure";
+        RestartSec = 1;
+        TimeoutStopSec = 10;
+      };
     };
   };
 }

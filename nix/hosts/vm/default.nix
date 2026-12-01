@@ -1,5 +1,4 @@
 {
-  lib,
   pkgs,
   ...
 }:
@@ -33,21 +32,20 @@
   users.users."tofu" = {
     isNormalUser = true;
     description = "tofu";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-	  neovim
-	  git
-	  gh
-	  wget
-
-	  # sway
-	  wl-clipboard
-	  mako
+    neovim
+    git
+    gh
+    wget
+    brave-origin
   ];
   services.openssh.enable = true;
 

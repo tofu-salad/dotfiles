@@ -49,6 +49,8 @@
     openssl
   ];
 
+  services.tailscale.enable = true;
+
   fileSystems."/".options = [ "noatime" ];
   services.fstrim.enable = true;
   zramSwap.enable = true;

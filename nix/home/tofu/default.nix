@@ -21,6 +21,7 @@ let
     "swaylock"
     "waybar"
     "fuzzel"
+    "ghostty"
   ];
 
   files = [
