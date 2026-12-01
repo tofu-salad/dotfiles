@@ -11,6 +11,16 @@ choice=$(
 )
 
 case "$choice" in
-        Logout) swaymsg exit ;;
+        Logout)
+                if [ -n "${SWAYSOCK:-}" ]; then
+                        swaymsg exit
+                elif [ -n "${NIRI_SOCKET:-}" ]; then
+                        niri msg action quit
+                elif [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+                        hyprctl dispatch exit
+                else
+                        loginctl terminate-user "$USER"
+                fi
+                ;;
         Shutdown) systemctl poweroff ;;
 esac

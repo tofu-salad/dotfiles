@@ -52,8 +52,52 @@ in
       };
     };
 
+    systemd.user.services.mako = {
+      description = "mako notification daemon";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.mako}/bin/mako";
+        Restart = "on-failure";
+      };
+    };
+
+    systemd.user.services.waybar = {
+      description = "waybar";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.waybar}/bin/waybar";
+        Restart = "on-failure";
+      };
+    };
+
+    systemd.user.services.swaybg = {
+      description = "wallpaper";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.swaybg}/bin/swaybg -m fill -i '%h/Pictures/wallpapers/minu-phone.png'";
+        Restart = "on-failure";
+      };
+    };
+
+    services.pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
     environment.systemPackages = with pkgs; [
-      foot
+      ghostty
+      fuzzel
+      mako
+      waybar
+      swaybg
       pwvucontrol
       wl-clipboard
 
@@ -79,8 +123,10 @@ in
 
       grim
       hyprpicker
-      satty
       slurp
+      brightnessctl
+      playerctl
+      libnotify
     ];
 
     fonts.packages = with pkgs; [

@@ -48,6 +48,9 @@ in
       hyprpicker
       sway-contrib.grimshot
       libnotify
+      brightnessctl
+      playerctl
+      pulseaudio
     ];
     services.gvfs.enable = true;
     programs.dconf.enable = true;

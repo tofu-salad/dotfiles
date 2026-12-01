@@ -1,16 +1,16 @@
 binds {
-        Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
-        Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
+        Mod+D { spawn "fuzzel"; }
 
 
-        Mod+Return hotkey-overlay-title="Foot terminal" { spawn "foot"; }
-        Mod+Shift+S hotkey-overlay-title="Screenshot Area" { spawn-sh "grim -g \"$(slurp)\" - | satty -f -"; }
-        Mod+Shift+P hotkey-overlay-title="Colorpicker"    { spawn-sh "hyprpicker | wl-copy"; }
+        Mod+Return hotkey-overlay-title="Ghostty terminal" { spawn "ghostty"; }
+        Print hotkey-overlay-title="Screenshot" { spawn-sh "~/.config/sway/scripts/screenshot.sh full"; }
+        Mod+Shift+S hotkey-overlay-title="Screenshot Area" { spawn-sh "~/.config/sway/scripts/screenshot.sh region"; }
+        Mod+P hotkey-overlay-title="Colorpicker" { spawn-sh "~/.config/sway/scripts/screenshot.sh color"; }
 
 
-        XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
-        XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
-        XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+        XF86AudioRaiseVolume { spawn-sh "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"; }
+        XF86AudioLowerVolume { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+        XF86AudioMute { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
         XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
         XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
@@ -18,8 +18,8 @@ binds {
         XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
         XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
 
-        XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
-        XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
+        XF86MonBrightnessUp { spawn-sh "brightnessctl set 5%+"; }
+        XF86MonBrightnessDown { spawn-sh "brightnessctl set 5%-"; }
 
         Mod+O repeat=false { toggle-overview; }
         Mod+Q repeat=false { close-window; }

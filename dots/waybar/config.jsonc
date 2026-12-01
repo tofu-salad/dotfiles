@@ -1,8 +1,8 @@
 {
         "layer": "top",
-        "modules-left": ["image#search", "sway/workspaces"],
+        "modules-left": ["image#search", "sway/workspaces", "niri/workspaces", "hyprland/workspaces"],
         "modules-center": ["clock"],
-        "modules-right": ["sway/language", "wireplumber", "network", "tray", "image#power" ],
+        "modules-right": ["sway/language", "niri/language", "hyprland/language", "wireplumber", "network", "tray", "image#power" ],
         "clock": {
                 "interval": 60,
                 "format": "{:%H:%M}",
@@ -22,7 +22,7 @@
                 "interval": "once",
                 "tooltip": false,
                 "size": 18,
-                "on-click": "fuzzel --anchor top-left --width 30"
+                "on-click": "$HOME/.config/waybar/scripts/launcher.sh"
         },
         "image#power": {
                 "exec": "$HOME/.config/waybar/scripts/power-icon.sh",

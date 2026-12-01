@@ -8,6 +8,8 @@ window#waybar {
         background: #161616;
         border-bottom: 1px solid #393939;
         color: #f4f4f4;
+        font-family: "IBM Plex Mono";
+        font-size: 10px;
 }
 
 button:hover {
