@@ -14,7 +14,7 @@ set $launch uwsm-app --
 # this it times out after 30s and drops back to greetd.
 exec uwsm finalize SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
 
-output * resolution 1366x768
+output * resolution 1920x1080
 
 input type:touchpad {
      dwt enabled

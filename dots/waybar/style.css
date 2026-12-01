@@ -9,7 +9,7 @@ window#waybar {
         border-bottom: 1px solid #393939;
         color: #f4f4f4;
         font-family: "IBM Plex Mono";
-        font-size: 10px;
+        font-size: 14px;
 }
 
 button:hover {
