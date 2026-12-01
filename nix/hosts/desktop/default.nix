@@ -5,7 +5,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./services.nix
   ];
 
   desktop.niri.enable = true;
@@ -24,10 +23,7 @@
     ];
   };
 
-  networking = {
-    hostName = "desktop";
-    networkmanager.enable = true;
-  };
+  networking.hostName = "desktop";
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";

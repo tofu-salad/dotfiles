@@ -6,6 +6,9 @@
 
 # editor/OS noise
 .DS_Store
+*.bak
+*.orig
+*~
 
 # dms-shell auto-generated niri config fragments
 /dots/niri/dms/

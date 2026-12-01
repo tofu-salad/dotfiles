@@ -2,7 +2,7 @@ SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
 
-HOSTS := laptop desktop homelab vm
+HOSTS := laptop desktop vm
 
 .PHONY: help home format update/all update/stable update/unstable \
         $(HOSTS) $(addprefix hw/,$(HOSTS)) $(addprefix new/,$(HOSTS))

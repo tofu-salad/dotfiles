@@ -81,7 +81,7 @@ in
       partOf = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
       serviceConfig = {
-        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${pkgs.swaylock}/bin/swaylock -f' timeout 600 'hyprctl dispatch dmps off' resume 'hyprctl dispatch dmps on' before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
+        ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${pkgs.swaylock}/bin/swaylock -f' timeout 600 '${pkgs.sway-unwrapped}/bin/swaymsg \"output * power off\"' resume '${pkgs.sway-unwrapped}/bin/swaymsg \"output * power on\"' before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
         Restart = "on-failure";
       };
     };

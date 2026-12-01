@@ -9,14 +9,12 @@ flake.nix                  # flake entry point (system + home)
 nix/
   home/
     default.nix            # NixOS wiring for home-manager
-    homelab.nix            # slim home-manager wiring for the homelab
     tofu/default.nix       # portable user config (works standalone)
   hosts/
     common.nix             # shared NixOS plumbing (time, locale, nix, networking, overlays)
     desktop/               # niri+tiling WM system
     laptop/                # KDE system
     vm/                    # Hyprland VM (autologin)
-    homelab/               # headless server (home-manager + fish)
   modules/                 # optional system modules (desktop, display, gaming...)
   overlays/                # unstable-packages overlay
 dots/                      # home configs symlinked by home-manager (fish, foot, mpv, niri, nvim)
@@ -25,17 +23,16 @@ dots/                      # home configs symlinked by home-manager (fish, foot,
 ## usage
 
 1. clone the repo.
-2. rebuild — each `make <host>` regenerates the machine's `hardware-configuration.nix`
-   via `nixos-generate-config --show-hardware-config` (tracked, so flakes can see it)
-   before rebuilding:
+2. rebuild:
 
 ```sh
 cd ~/dotfiles
-make desktop    # or: make laptop / make vm / make homelab
+make desktop    # or: make laptop / make vm
 ```
 
-`make homelab` includes home-manager too — it applies the slim `nix/home/homelab.nix`
-profile (fish + CLI tools) alongside the system config.
+On a fresh install use `make new/<host>`, which regenerates the machine's
+`hardware-configuration.nix` via `nixos-generate-config --show-hardware-config`
+(tracked, so flakes can see it) before rebuilding.
 
 ## home-manager
 
@@ -56,7 +53,6 @@ make home
 make help                - Show available commands
 make home                - Apply home-manager config (tofu)
 make desktop             - Rebuild system for desktop
-make homelab             - Rebuild system for homelab
 make laptop              - Rebuild system for laptop
 make vm                  - Rebuild system for vm
 

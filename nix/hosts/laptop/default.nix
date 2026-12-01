@@ -25,10 +25,7 @@
   };
 
   i18n.defaultLocale = lib.mkForce "es_ES.UTF-8";
-  networking = {
-    hostName = "laptop";
-    networkmanager.enable = true;
-  };
+  networking.hostName = "laptop";
 
   # windows fonts
   fonts.packages = with pkgs; [
