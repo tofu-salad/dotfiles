@@ -42,22 +42,40 @@ let
       wf-recorder
     ];
     text = ''
-      if [[ "''${1:-}" == "--help" || "''${1:-}" == "-h" ]]; then
-        echo "Usage: screencast-chromecast [device-name-or-ip]"
-        echo "       screencast-chromecast --serve"
-        echo "       screencast-chromecast --list"
-        exit 0
-      fi
-
-      if [[ "''${1:-}" == "--list" ]]; then
-        catt scan
-        exit 0
-      fi
-
       serve_only=false
-      if [[ "''${1:-}" == "--serve" ]]; then
-        serve_only=true
-        shift
+      no_audio=false
+
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --help|-h)
+            echo "Usage: screencast-chromecast [--serve] [--no-audio] [device-name-or-ip]"
+            echo "       screencast-chromecast --list"
+            exit 0
+            ;;
+          --list)
+            catt scan
+            exit 0
+            ;;
+          --serve)
+            serve_only=true
+            shift
+            ;;
+          --no-audio)
+            no_audio=true
+            shift
+            ;;
+          --)
+            shift
+            break
+            ;;
+          *)
+            break
+            ;;
+        esac
+      done
+
+      if [[ "''${CAST_NO_AUDIO:-0}" == "1" || "''${CAST_NO_AUDIO:-0}" == "true" ]]; then
+        no_audio=true
       fi
 
       device="''${1:-''${CAST_DEVICE:-}}"
@@ -90,17 +108,21 @@ let
         fi
       fi
 
-      sink="$(pactl get-default-sink 2>/dev/null || true)"
-      if [[ -n "$sink" ]]; then
-        monitor="''${sink}.monitor"
-      else
-        monitor="$(pactl list short sources 2>/dev/null | awk '/\.monitor$/ { print $2; exit }')"
-      fi
       audio_args=()
-      if [[ -n "''${monitor:-}" ]]; then
-        audio_args=(-a "$monitor" -C aac)
+      if [[ "$no_audio" == "true" ]]; then
+        echo "Audio disabled; streaming with a silent audio track." >&2
       else
-        echo "No monitor source; streaming video with a silent audio track." >&2
+        sink="$(pactl get-default-sink 2>/dev/null || true)"
+        if [[ -n "$sink" ]]; then
+          monitor="''${sink}.monitor"
+        else
+          monitor="$(pactl list short sources 2>/dev/null | awk '/\.monitor$/ { print $2; exit }')"
+        fi
+        if [[ -n "''${monitor:-}" ]]; then
+          audio_args=(-a "$monitor" -C aac)
+        else
+          echo "No monitor source; streaming with a silent audio track." >&2
+        fi
       fi
 
       ip="''${CAST_ADVERTISE_IP:-}"
@@ -155,6 +177,16 @@ let
       )
       ffmpeg "''${ffmpeg_args[@]}" &
       ffmpeg_pid=$!
+
+      sleep 1
+      if ! kill -0 "$rec_pid" 2>/dev/null; then
+        echo "wf-recorder exited early; retry with --no-audio." >&2
+        exit 1
+      fi
+      if ! kill -0 "$ffmpeg_pid" 2>/dev/null; then
+        echo "ffmpeg exited early; retry with --no-audio." >&2
+        exit 1
+      fi
 
       python3 ${hlsServer} "$dir" "$port" &
       http_pid=$!
