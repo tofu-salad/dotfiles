@@ -114,8 +114,10 @@ bindsym --locked XF86AudioStop exec playerctl stop
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
-# Special key to take a screenshot with grim
-bindsym Print exec grim
+# Screenshots
+bindsym Print exec ~/.config/sway/scripts/screenshot.sh full
+bindsym $mod+Shift+s exec ~/.config/sway/scripts/screenshot.sh region
+bindsym $mod+p exec ~/.config/sway/scripts/screenshot.sh color
 
 bar {
         swaybar_command waybar

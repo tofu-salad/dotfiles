@@ -45,7 +45,9 @@ in
       # screenshots
       grim
       slurp
+      hyprpicker
       sway-contrib.grimshot
+      libnotify
     ];
     services.gvfs.enable = true;
     programs.dconf.enable = true;
@@ -94,6 +96,17 @@ in
       after = [ "graphical-session.target" ];
       serviceConfig = {
         ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 300 '${pkgs.swaylock}/bin/swaylock -f' timeout 600 '${pkgs.sway-unwrapped}/bin/swaymsg \"output * power off\"' resume '${pkgs.sway-unwrapped}/bin/swaymsg \"output * power on\"' before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
+        Restart = "on-failure";
+      };
+    };
+
+    systemd.user.services.mako = {
+      description = "mako notification daemon";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        ExecStart = "${pkgs.mako}/bin/mako";
         Restart = "on-failure";
       };
     };
