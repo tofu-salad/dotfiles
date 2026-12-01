@@ -3,7 +3,7 @@
     ./display-managers
     ./desktop-environments
     ./gaming.nix
-    ./screencast-obs.nix
+    ./screencast-chromecast.nix
     ./virt.nix
   ];
 }

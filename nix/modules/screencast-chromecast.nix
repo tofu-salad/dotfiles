@@ -1,0 +1,177 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  cfg = config.screenCastChromecast;
+
+  hlsServer = pkgs.writeText "hls-server.py" ''
+    import functools
+    import sys
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    root, port = sys.argv[1], int(sys.argv[2])
+
+    class Handler(SimpleHTTPRequestHandler):
+        extensions_map = {
+            **SimpleHTTPRequestHandler.extensions_map,
+            ".m3u8": "application/vnd.apple.mpegurl",
+            ".ts": "video/mp2t",
+        }
+
+        def log_message(self, *args):
+            pass
+
+    handler = functools.partial(Handler, directory=root)
+    with ThreadingHTTPServer(("0.0.0.0", port), handler) as httpd:
+        httpd.serve_forever()
+  '';
+
+  screencast = pkgs.writeShellApplication {
+    name = "screencast-chromecast";
+    runtimeInputs = with pkgs; [
+      catt
+      coreutils
+      ffmpeg
+      gawk
+      iproute2
+      pulseaudio
+      python3
+      wf-recorder
+    ];
+    text = ''
+      if [[ "''${1:-}" == "--help" || "''${1:-}" == "-h" ]]; then
+        echo "Usage: screencast-chromecast [device-name-or-ip]"
+        echo "       screencast-chromecast --list"
+        exit 0
+      fi
+
+      if [[ "''${1:-}" == "--list" ]]; then
+        catt scan
+        exit 0
+      fi
+
+      device="''${1:-''${CAST_DEVICE:-}}"
+      port="''${CAST_PORT:-${toString cfg.port}}"
+      segment="''${CAST_SEGMENT_TIME:-1}"
+
+      if [[ -z "$device" ]]; then
+        mapfile -t found < <(catt scan | awk -F' - ' 'NF >= 2 { print $1 "|" $2 }')
+        if [[ ''${#found[@]} -eq 0 ]]; then
+          echo "No Chromecast found. Pass a name or IP as the first argument." >&2
+          exit 1
+        fi
+        if [[ ''${#found[@]} -eq 1 ]]; then
+          device="''${found[0]%%|*}"
+        else
+          echo "Multiple Chromecasts found:"
+          for i in "''${!found[@]}"; do
+            printf '  %d) %s (%s)\n' "$((i + 1))" "''${found[$i]#*|}" "''${found[$i]%%|*}"
+          done
+          if [[ ! -t 0 ]]; then
+            echo "Pass one as an argument: screencast-chromecast <name-or-ip>" >&2
+            exit 1
+          fi
+          read -rp "Choose [1-''${#found[@]}]: " choice
+          if [[ ! "$choice" =~ ^[0-9]+$ ]] || (( choice < 1 || choice > ''${#found[@]} )); then
+            echo "Invalid choice." >&2
+            exit 1
+          fi
+          device="''${found[$((choice - 1))]%%|*}"
+        fi
+      fi
+
+      sink="$(pactl get-default-sink 2>/dev/null || true)"
+      if [[ -n "$sink" ]]; then
+        monitor="''${sink}.monitor"
+      else
+        monitor="$(pactl list short sources 2>/dev/null | awk '/\.monitor$/ { print $2; exit }')"
+      fi
+      if [[ -z "''${monitor:-}" ]]; then
+        echo "No PulseAudio/PipeWire monitor source found." >&2
+        exit 1
+      fi
+
+      ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{ print $7; exit }')"
+      if [[ -z "$ip" ]]; then
+        ip="$(ip -4 -o addr show scope global | awk '{ print $4; exit }' | cut -d/ -f1)"
+      fi
+      if [[ -z "$ip" ]]; then
+        echo "Could not determine the local IP address." >&2
+        exit 1
+      fi
+
+      dir="$(mktemp -d "''${XDG_RUNTIME_DIR:-/tmp}/chromecast.XXXXXX")"
+      fifo="$dir/stream.ts"
+
+      cleanup() {
+        status=$?
+        trap - EXIT INT TERM
+        if [[ -n "''${rec_pid:-}" ]]; then kill "$rec_pid" 2>/dev/null || true; fi
+        if [[ -n "''${ffmpeg_pid:-}" ]]; then kill "$ffmpeg_pid" 2>/dev/null || true; fi
+        if [[ -n "''${http_pid:-}" ]]; then kill "$http_pid" 2>/dev/null || true; fi
+        wait 2>/dev/null || true
+        rm -rf "$dir"
+        exit "$status"
+      }
+      trap cleanup EXIT INT TERM
+
+      mkfifo "$fifo"
+
+      wf-recorder \
+        -D -r 30 \
+        -a "$monitor" \
+        -c libx264 \
+        -p preset=veryfast -p tune=zerolatency \
+        -p g=30 -p keyint_min=30 -p sc_threshold=0 \
+        -x yuv420p \
+        -C aac \
+        -m mpegts -f "$fifo" &
+      rec_pid=$!
+
+      ffmpeg -hide_banner -loglevel warning -y -i "$fifo" -c copy \
+        -f hls -hls_time "$segment" -hls_list_size 5 \
+        -hls_flags delete_segments+omit_endlist+independent_segments \
+        -hls_segment_filename "$dir/seg%05d.ts" "$dir/stream.m3u8" &
+      ffmpeg_pid=$!
+
+      python3 ${hlsServer} "$dir" "$port" &
+      http_pid=$!
+
+      for _ in {1..100}; do
+        if [[ -s "$dir/stream.m3u8" ]]; then
+          break
+        fi
+        sleep 0.1
+      done
+      if [[ ! -s "$dir/stream.m3u8" ]]; then
+        echo "Timed out waiting for the HLS stream." >&2
+        exit 1
+      fi
+
+      url="http://$ip:$port/stream.m3u8"
+      printf 'Casting to %s: %s\n' "$device" "$url"
+      catt -d "$device" cast "$url"
+      printf 'Press Ctrl+C to stop.\n'
+
+      wait "$rec_pid"
+    '';
+  };
+in
+{
+  options.screenCastChromecast = {
+    enable = lib.mkEnableOption "Chromecast screen sharing over HLS";
+    port = lib.mkOption {
+      type = lib.types.port;
+      default = 8765;
+      description = "TCP port for the local HLS server.";
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    environment.systemPackages = [ screencast ];
+    networking.firewall.allowedTCPPorts = [ cfg.port ];
+  };
+}

@@ -8,7 +8,7 @@
   ];
 
   desktop.niri.enable = true;
-  screenCastOBS.enable = true;
+  screenCastChromecast.enable = true;
   virt = {
     enable = true;
     virt-manager.enable = true;
