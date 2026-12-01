@@ -119,10 +119,6 @@ bindsym Print exec ~/.config/sway/scripts/screenshot.sh full
 bindsym $mod+Shift+s exec ~/.config/sway/scripts/screenshot.sh region
 bindsym $mod+p exec ~/.config/sway/scripts/screenshot.sh color
 
-bar {
-        swaybar_command waybar
-}
-
 font pango:IBM Plex Mono 10
 default_border pixel 2
 titlebar_padding 8 4
