@@ -44,6 +44,7 @@ let
     text = ''
       if [[ "''${1:-}" == "--help" || "''${1:-}" == "-h" ]]; then
         echo "Usage: screencast-chromecast [device-name-or-ip]"
+        echo "       screencast-chromecast --serve"
         echo "       screencast-chromecast --list"
         exit 0
       fi
@@ -53,11 +54,17 @@ let
         exit 0
       fi
 
+      serve_only=false
+      if [[ "''${1:-}" == "--serve" ]]; then
+        serve_only=true
+        shift
+      fi
+
       device="''${1:-''${CAST_DEVICE:-}}"
       port="''${CAST_PORT:-${toString cfg.port}}"
       segment="''${CAST_SEGMENT_TIME:-1}"
 
-      if [[ -z "$device" ]]; then
+      if [[ "$serve_only" == "false" && -z "$device" ]]; then
         mapfile -t found < <(catt scan | awk -F' - ' 'NF >= 2 { print $1 "|" $2 }')
         if [[ ''${#found[@]} -eq 0 ]]; then
           echo "No Chromecast found. Pass a name or IP as the first argument." >&2
@@ -89,12 +96,17 @@ let
       else
         monitor="$(pactl list short sources 2>/dev/null | awk '/\.monitor$/ { print $2; exit }')"
       fi
-      if [[ -z "''${monitor:-}" ]]; then
-        echo "No PulseAudio/PipeWire monitor source found." >&2
-        exit 1
+      audio_args=()
+      if [[ -n "''${monitor:-}" ]]; then
+        audio_args=(-a "$monitor" -C aac)
+      else
+        echo "No monitor source; streaming video with a silent audio track." >&2
       fi
 
-      ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{ print $7; exit }')"
+      ip="''${CAST_ADVERTISE_IP:-}"
+      if [[ -z "$ip" ]]; then
+        ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{ print $7; exit }')"
+      fi
       if [[ -z "$ip" ]]; then
         ip="$(ip -4 -o addr show scope global | awk '{ print $4; exit }' | cut -d/ -f1)"
       fi
@@ -122,19 +134,26 @@ let
 
       wf-recorder \
         -D -r 30 \
-        -a "$monitor" \
+        "''${audio_args[@]}" \
         -c libx264 \
         -p preset=veryfast -p tune=zerolatency \
         -p g=30 -p keyint_min=30 -p sc_threshold=0 \
         -x yuv420p \
-        -C aac \
         -m mpegts -f "$fifo" &
       rec_pid=$!
 
-      ffmpeg -hide_banner -loglevel warning -y -i "$fifo" -c copy \
-        -f hls -hls_time "$segment" -hls_list_size 5 \
-        -hls_flags delete_segments+omit_endlist+independent_segments \
-        -hls_segment_filename "$dir/seg%05d.ts" "$dir/stream.m3u8" &
+      ffmpeg_args=(-hide_banner -loglevel warning -y -i "$fifo")
+      if [[ ''${#audio_args[@]} -eq 0 ]]; then
+        ffmpeg_args+=(-f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -map 0:v -map 1:a -c:v copy -c:a aac -shortest)
+      else
+        ffmpeg_args+=(-c copy)
+      fi
+      ffmpeg_args+=(
+        -f hls -hls_time "$segment" -hls_list_size 5
+        -hls_flags delete_segments+omit_endlist+independent_segments
+        -hls_segment_filename "$dir/seg%05d.ts" "$dir/stream.m3u8"
+      )
+      ffmpeg "''${ffmpeg_args[@]}" &
       ffmpeg_pid=$!
 
       python3 ${hlsServer} "$dir" "$port" &
@@ -152,6 +171,13 @@ let
       fi
 
       url="http://$ip:$port/stream.m3u8"
+      if [[ "$serve_only" == "true" ]]; then
+        printf 'Serving at %s\n' "$url"
+        printf 'Press Ctrl+C to stop.\n'
+        wait "$rec_pid"
+        exit 0
+      fi
+
       printf 'Casting to %s: %s\n' "$device" "$url"
       catt -d "$device" cast "$url"
       printf 'Press Ctrl+C to stop.\n'
