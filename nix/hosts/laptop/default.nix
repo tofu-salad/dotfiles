@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ./services.nix
   ];
+  screenCastChromecast.enable = true;
   desktop.kde.enable = true;
 
   users.users.tofu = {
