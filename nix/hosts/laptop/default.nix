@@ -8,12 +8,7 @@
     ./hardware-configuration.nix
     ./services.nix
   ];
-
   desktop.kde.enable = true;
-  gaming = {
-    enable = true;
-    lutris.enable = true;
-  };
 
   users.users.tofu = {
     isNormalUser = true;
@@ -42,8 +37,7 @@
   environment.systemPackages = with pkgs; [
     # browsers
     google-chrome
-    firefox
-    stremio-linux-shell
+    brave-origin
 
     # media
     localsend
@@ -52,9 +46,6 @@
     # gui
     libreoffice
     qbittorrent
-
-    unstable.opencode-desktop
-    nodejs
   ];
 
   boot = {
@@ -87,11 +78,6 @@
     ];
   };
   hardware.bluetooth.enable = true;
-
-  virt = {
-    enable = true;
-    virt-manager.enable = true;
-  };
 
   system.stateVersion = "26.05";
 }

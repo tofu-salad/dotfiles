@@ -11,7 +11,10 @@ let
   configs = [
     "fish"
     "foot"
+    "fuzzel"
+    "ghostty"
     "hypr"
+    "kitty"
     "mako"
     "mpv"
     "niri"
@@ -20,8 +23,6 @@ let
     "sway"
     "swaylock"
     "waybar"
-    "fuzzel"
-    "ghostty"
   ];
 
   files = [
