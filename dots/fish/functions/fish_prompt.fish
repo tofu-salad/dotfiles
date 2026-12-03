@@ -6,6 +6,10 @@ function nix_shell_info
     end
 end
 
+function host_info
+    echo -n (set_color yellow)(prompt_hostname)(set_color normal)" "
+end
+
 function fish_prompt
     set -l last_status $status
     set -l stat
@@ -21,5 +25,5 @@ function fish_prompt
         end
     end
 
-    string join '' -- (nix_shell_info) (set_color green) $pwd (set_color normal) $stat (fish_vcs_prompt) ' $ '
+    string join '' -- (host_info) (nix_shell_info) (set_color green) $pwd (set_color normal) $stat (fish_vcs_prompt) ' $ '
 end
