@@ -31,6 +31,12 @@
     {
       overlays = import ./nix/overlays { inherit inputs; };
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {
+        packages = with nixpkgs.legacyPackages.${system}; [
+          gnumake
+          stow
+        ];
+      };
       nixosConfigurations = {
         desktop = mkHost [
           home-manager.nixosModules.home-manager

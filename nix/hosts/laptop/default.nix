@@ -46,6 +46,7 @@
     # gui
     libreoffice
     qbittorrent
+    unstable.opencode-desktop
   ];
 
   boot = {

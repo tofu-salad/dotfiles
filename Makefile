@@ -4,7 +4,11 @@ SHELL := bash
 
 HOSTS := laptop desktop vm
 
-.PHONY: help home format update/all update/stable update/unstable \
+DOTS := $(CURDIR)/dots
+HOME_DOTFILES := .bashrc .bash_profile .tmux.conf
+CONFIG_DIRS := $(notdir $(patsubst %/,%,$(wildcard $(DOTS)/*/)))
+
+.PHONY: help home stow/home stow/config format update/all update/stable update/unstable \
         $(HOSTS) $(addprefix hw/,$(HOSTS)) $(addprefix new/,$(HOSTS))
 
 help: ## Show this help
@@ -14,6 +18,27 @@ help: ## Show this help
 	@printf "  make %-22s %s\n" "<host>" "Rebuild system ($(HOSTS))"
 	@printf "  make %-22s %s\n" "hw/<host>" "Regenerate hardware-configuration.nix"
 	@printf "  make %-22s %s\n" "new/<host>" "Fresh install: hw/<host> then rebuild"
+
+stow/home: ## Symlink ~/.bashrc, ~/.bash_profile and ~/.tmux.conf
+	@set -e; for f in $(HOME_DOTFILES); do \
+		target="$(HOME)/$$f"; \
+		if [ -e "$$target" ] && [ ! -L "$$target" ]; then \
+			echo "refusing to overwrite $$target (move it first)"; exit 1; \
+		fi; \
+		ln -sfn "$(DOTS)/$$f" "$$target"; \
+		echo "linked $$target"; \
+	done
+
+stow/config: ## Symlink XDG config dirs into ~/.config
+	@mkdir -p $(HOME)/.config
+	@set -e; for d in $(CONFIG_DIRS); do \
+		target="$(HOME)/.config/$$d"; \
+		if [ -e "$$target" ] && [ ! -L "$$target" ]; then \
+			echo "refusing to overwrite $$target (move it first)"; exit 1; \
+		fi; \
+		ln -sfn "$(DOTS)/$$d" "$$target"; \
+		echo "linked $$target"; \
+	done
 
 format: ## Format nix files
 	find . -name '*.nix' -not -path './.git/*' -exec nix fmt {} +

@@ -47,10 +47,29 @@ home-manager switch --flake .#tofu
 make home
 ```
 
+## non-NixOS / plain dotfiles
+
+`dots/` also works as a plain dotfiles tree, so you can use it on a server
+without home-manager:
+
+```sh
+nix develop          # provides make (and stow, if you want it)
+make stow/home       # symlink ~/.bashrc, ~/.bash_profile and ~/.tmux.conf
+make stow/config     # symlink ~/.config/* into this repo
+```
+
+`make stow/home` symlinks `dots/.bashrc`, `dots/.bash_profile` and
+`dots/.tmux.conf` into `$HOME`. `make stow/config` symlinks each `dots/<name>`
+directory into `$HOME/.config/<name>` (fish, nvim, and the rest). The symlinks
+are created directly by the Makefile; GNU Stow is not required. Both refuse to
+overwrite existing files; move or remove them first.
+
 ## commands
 
 ```
 make help                - Show available commands
+make stow/home           - Symlink only ~/.bashrc, ~/.bash_profile, ~/.tmux.conf
+make stow/config         - Symlink XDG configs into ~/.config
 make home                - Apply home-manager config (tofu)
 make desktop             - Rebuild system for desktop
 make laptop              - Rebuild system for laptop
