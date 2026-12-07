@@ -28,7 +28,7 @@
 
   nixpkgs = {
     overlays = [
-      outputs.overlays.unstable-packages
+      outputs.overlays.default
     ];
     config.allowUnfree = true;
   };
