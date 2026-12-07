@@ -35,7 +35,7 @@ in
     };
 
     environment.systemPackages = with pkgs; [
-      ghostty
+      kitty
       wl-clipboard
       fuzzel
       mako
