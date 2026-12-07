@@ -34,7 +34,6 @@
     localsend
     mpv
     qbittorrent
-    stremio-linux-shell
 
     # browsers
     google-chrome

@@ -58,7 +58,6 @@
           ./nix/hosts/common.nix
           ./nix/modules/desktop-environments
           ./nix/modules/display-managers
-          ./nix/modules/screencast-chromecast.nix
           ./nix/hosts/vm
         ];
       };
