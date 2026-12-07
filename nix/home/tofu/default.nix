@@ -57,6 +57,22 @@ let
     Name=Papirus-Dark-NM
     Comment=Papirus-Dark with NetworkManager panel icons
     Inherits=Papirus-Dark,Papirus,hicolor
+    Directories=16x16/panel,22x22/panel,24x24/panel
+
+    [16x16/panel]
+    Context=Status
+    Size=16
+    Type=Fixed
+
+    [22x22/panel]
+    Context=Status
+    Size=22
+    Type=Fixed
+
+    [24x24/panel]
+    Context=Status
+    Size=24
+    Type=Fixed
     EOF
 
     for size in 16x16 22x22 24x24; do
