@@ -2,7 +2,7 @@ binds {
         Mod+D { spawn "fuzzel"; }
 
 
-        Mod+Return hotkey-overlay-title="Ghostty terminal" { spawn "ghostty"; }
+        Mod+Return hotkey-overlay-title="Kitty terminal" { spawn "kitty"; }
         Print hotkey-overlay-title="Screenshot" { spawn-sh "~/.config/sway/scripts/screenshot.sh full"; }
         Mod+Shift+S hotkey-overlay-title="Screenshot Area" { spawn-sh "~/.config/sway/scripts/screenshot.sh region"; }
         Mod+P hotkey-overlay-title="Colorpicker" { spawn-sh "~/.config/sway/scripts/screenshot.sh color"; }

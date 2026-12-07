@@ -57,7 +57,6 @@ in
       hyprpicker
       libnotify
       slurp
-      sway-contrib.grimshot
       wl-clip-persist
       wl-clipboard
 
