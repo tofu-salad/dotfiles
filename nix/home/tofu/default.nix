@@ -102,38 +102,40 @@ in
     size = 24;
   };
 
-  home.packages = with pkgs; [
-    # cli
-    btop
-    curl
-    fd
-    fish
-    fzf
-    gh
-    git
-    jq
-    ripgrep
-    tree
-    unzip
-    wget
-    nixfmt
+  home.packages =
+    (with pkgs; [
+      # cli
+      btop
+      curl
+      fd
+      fish
+      fzf
+      gh
+      git
+      jq
+      ripgrep
+      tree
+      unzip
+      wget
+      nixfmt
 
-    # archives
-    p7zip
-    unrar
+      # archives
+      p7zip
+      unrar
 
-    # dev
-    cargo
-    gcc
-    gnumake
-    neovim
-    nixd
-    tree-sitter
-    vim
+      # dev
+      cargo
+      gcc
+      gnumake
+      neovim
+      nixd
+      tree-sitter
+      vim
 
-    # deps
-    tmux
-  ];
+      # deps
+      tmux
+    ])
+    ++ lib.optionals tiling [ pkgs.papirus-icon-theme ];
 
   home.file = (links (mkSymlink false false) files) // {
     "Pictures/wallpapers" = {

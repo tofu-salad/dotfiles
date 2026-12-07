@@ -2,21 +2,12 @@
         "layer": "top",
         "modules-left": ["image#search", "sway/workspaces", "niri/workspaces", "hyprland/workspaces"],
         "modules-center": ["clock"],
-        "modules-right": ["sway/language", "niri/language", "hyprland/language", "wireplumber", "network", "tray", "image#power" ],
+        "modules-right": ["sway/language", "niri/language", "hyprland/language", "wireplumber", "tray", "image#power" ],
         "clock": {
                 "interval": 60,
                 "format": "{:%H:%M}",
                 "tooltip-format": "{:%d-%m-%Y}"
 
-        },
-        "network": {
-                "format-ethernet": "eth",
-                "format-wifi": "wifi",
-                "format-disconnected": "",
-                "tooltip-format-ethernet": "{ifname}",
-                "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-                "tooltip-format-disconnected": "disconnected",
-                "on-click": "nm-connection-editor"
         },
         "wireplumber": {
                 "on-click": "pwvucontrol"
