@@ -16,7 +16,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "nemo"
+local fileManager = "nautilus"
 local menu        = "fuzzel --launch-prefix='uwsm-app --'"
 
 

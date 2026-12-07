@@ -1,13 +1,23 @@
 {
         "layer": "top",
-        "modules-left": ["image#search", "sway/workspaces", "niri/workspaces", "hyprland/workspaces"],
+        "modules-left": ["custom/search", "sway/workspaces", "niri/workspaces", "hyprland/workspaces"],
         "modules-center": ["clock"],
-        "modules-right": ["sway/language", "niri/language", "hyprland/language", "wireplumber", "tray", "image#power" ],
+        "modules-right": ["sway/language", "niri/language", "hyprland/language", "wireplumber", "network", "tray", "custom/power" ],
         "clock": {
                 "interval": 60,
                 "format": "{:%H:%M}",
                 "tooltip-format": "{:%d-%m-%Y}"
 
+        },
+        "network": {
+                "format-wifi": "󰤨 {signalStrength}%",
+                "format-ethernet": "󰈀",
+                "format-disconnected": "󰤭",
+                "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+                "tooltip-format-ethernet": "{ifname}",
+                "tooltip-format-disconnected": "disconnected",
+                "on-click": "networkmanager_dmenu",
+                "on-click-right": "nm-connection-editor"
         },
         "wireplumber": {
                 "on-click": "pwvucontrol"
@@ -15,18 +25,14 @@
         "tray": {
                 "spacing": 6
         },
-        "image#search": {
-                "exec": "$HOME/.config/waybar/scripts/search-icon.sh",
-                "interval": "once",
+        "custom/search": {
+                "format": "󰍉",
                 "tooltip": false,
-                "size": 18,
                 "on-click": "$HOME/.config/waybar/scripts/launcher.sh"
         },
-        "image#power": {
-                "exec": "$HOME/.config/waybar/scripts/power-icon.sh",
-                "interval": "once",
+        "custom/power": {
+                "format": "󰐥",
                 "tooltip": false,
-                "size": 14,
                 "on-click": "$HOME/.config/waybar/scripts/powermenu.sh"
         }
 }

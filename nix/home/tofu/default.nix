@@ -18,6 +18,7 @@ let
     "kitty"
     "mako"
     "mpv"
+    "networkmanager-dmenu"
     "niri"
     "nvim"
     "rofi"
@@ -46,41 +47,6 @@ let
       }) names
     );
 
-  papirus = pkgs.papirus-icon-theme;
-
-  # Papirus-Dark ships no NetworkManager panel icons, so borrow them from
-  # Papirus (they use currentColor and are light enough for a dark bar).
-  papirusDarkNm = pkgs.runCommand "papirus-dark-nm" { } ''
-    mkdir -p $out/share/icons/Papirus-Dark-NM
-    cat > $out/share/icons/Papirus-Dark-NM/index.theme <<EOF
-    [Icon Theme]
-    Name=Papirus-Dark-NM
-    Comment=Papirus-Dark with NetworkManager panel icons
-    Inherits=Papirus-Dark,Papirus,hicolor
-    Directories=16x16/panel,22x22/panel,24x24/panel
-
-    [16x16/panel]
-    Context=Status
-    Size=16
-    Type=Fixed
-
-    [22x22/panel]
-    Context=Status
-    Size=22
-    Type=Fixed
-
-    [24x24/panel]
-    Context=Status
-    Size=24
-    Type=Fixed
-    EOF
-
-    for size in 16x16 22x22 24x24; do
-      mkdir -p $out/share/icons/Papirus-Dark-NM/$size/panel
-      ln -s ${papirus}/share/icons/Papirus/$size/panel/nm-*.svg $out/share/icons/Papirus-Dark-NM/$size/panel/
-    done
-  '';
-
   tiling =
     osConfig != null
     && lib.any (desktop: lib.attrByPath [ "desktop" desktop "enable" ] false osConfig) [
@@ -106,8 +72,8 @@ in
       package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "Papirus-Dark-NM";
-      package = papirusDarkNm;
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
     };
     colorScheme = "dark";
   };
@@ -118,8 +84,9 @@ in
     size = 24;
   };
 
-  home.packages =
-    (with pkgs; [
+  home.packages = (
+    with pkgs;
+    [
       # cli
       btop
       curl
@@ -150,8 +117,8 @@ in
 
       # deps
       tmux
-    ])
-    ++ lib.optionals tiling [ pkgs.papirus-icon-theme ];
+    ]
+  );
 
   home.file = (links (mkSymlink false false) files) // {
     "Pictures/wallpapers" = {

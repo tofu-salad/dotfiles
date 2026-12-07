@@ -1,5 +1,6 @@
 binds {
         Mod+D { spawn "fuzzel"; }
+        Mod+E { spawn "nautilus"; }
 
 
         Mod+Return hotkey-overlay-title="Kitty terminal" { spawn "kitty"; }

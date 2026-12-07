@@ -68,6 +68,8 @@ in
 
       # desktop integration
       gnome-disk-utility
+      networkmanager_dmenu
+      # kept for nm-connection-editor; nm-applet itself is not started
       networkmanagerapplet
       udiskie
 
@@ -75,7 +77,7 @@ in
       file-roller
       gnome-calculator
       mpv
-      nemo-with-extensions
+      nautilus
       swayimg
 
       # idle and lock
@@ -91,17 +93,6 @@ in
         after = [ "graphical-session.target" ];
         serviceConfig = {
           ExecStart = "${pkgs.mako}/bin/mako";
-          Restart = "on-failure";
-        };
-      };
-
-      network-manager-applet = {
-        description = "Network Manager applet";
-        wantedBy = [ "graphical-session.target" ];
-        partOf = [ "graphical-session.target" ];
-        after = [ "graphical-session.target" ];
-        serviceConfig = {
-          ExecStart = "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
           Restart = "on-failure";
         };
       };

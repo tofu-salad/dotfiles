@@ -8,7 +8,7 @@ window#waybar {
         background: #161616;
         border-bottom: 1px solid #393939;
         color: #f4f4f4;
-        font-family: "IBM Plex Mono";
+        font-family: "IBM Plex Mono", "Symbols Nerd Font";
         font-size: 14px;
 }
 
@@ -37,11 +37,11 @@ button:hover {
         background: #262626;
 }
 
-#image.power {
+#custom-power {
         padding-right: 4px;
 }
 
-#image.power, #image.search, #tray, #network, #wireplumber {
+#custom-power, #custom-search, #tray, #network, #wireplumber {
         padding-left: 4px;
 }
 
