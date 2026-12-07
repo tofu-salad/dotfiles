@@ -68,7 +68,6 @@ in
 
       # desktop integration
       gnome-disk-utility
-      networkmanager_dmenu
       udiskie
 
       # apps

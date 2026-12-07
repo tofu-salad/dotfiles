@@ -18,7 +18,6 @@ let
     "kitty"
     "mako"
     "mpv"
-    "networkmanager-dmenu"
     "niri"
     "nvim"
     "rofi"
@@ -79,6 +78,7 @@ in
   };
 
   home.pointerCursor = lib.mkIf tiling {
+    enable = true;
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
     size = 24;

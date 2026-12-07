@@ -16,8 +16,8 @@
                 "tooltip-format-wifi": "{essid} ({signalStrength}%)",
                 "tooltip-format-ethernet": "{ifname}",
                 "tooltip-format-disconnected": "disconnected",
-                "on-click": "networkmanager_dmenu",
-                "on-click-right": "kitty nmtui"
+                "on-click": "kitty nmtui",
+                "on-click-right": "kitty nmtui-edit"
         },
         "wireplumber": {
                 "on-click": "pwvucontrol"
