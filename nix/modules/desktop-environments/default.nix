@@ -19,6 +19,7 @@ in
     ./hyprland.nix
     ./niri.nix
     ./sway.nix
+    ./wm-common.nix
   ];
 
   assertions = [
