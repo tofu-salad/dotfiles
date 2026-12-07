@@ -6,7 +6,7 @@ hl.monitor({
     output   = "",
     mode     = "1920x1080@60",
     position = "auto",
-    scale    = "auto",
+    scale    = "1",
 })
 
 
@@ -58,7 +58,7 @@ hl.env("AQ_NO_MODIFIERS", "1")
 hl.config({
     general = {
         gaps_in  = 8,
-        gaps_out = 0,
+        gaps_out = 4,
 
         border_size = 2,
 
@@ -222,6 +222,10 @@ hl.bind("Print", hl.dsp.exec_cmd(screenshot .. " full"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot .. " region"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(screenshot .. " color"))
 
+hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + k",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + j",  hl.dsp.focus({ direction = "down" }))
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
