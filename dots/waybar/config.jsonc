@@ -17,7 +17,7 @@
                 "tooltip-format-ethernet": "{ifname}",
                 "tooltip-format-disconnected": "disconnected",
                 "on-click": "networkmanager_dmenu",
-                "on-click-right": "nm-connection-editor"
+                "on-click-right": "kitty nmtui"
         },
         "wireplumber": {
                 "on-click": "pwvucontrol"

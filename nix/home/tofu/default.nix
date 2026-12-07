@@ -78,7 +78,7 @@ in
     colorScheme = "dark";
   };
 
-  home.pointerCursor = {
+  home.pointerCursor = lib.mkIf tiling {
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
     size = 24;

@@ -69,8 +69,6 @@ in
       # desktop integration
       gnome-disk-utility
       networkmanager_dmenu
-      # kept for nm-connection-editor; nm-applet itself is not started
-      networkmanagerapplet
       udiskie
 
       # apps
