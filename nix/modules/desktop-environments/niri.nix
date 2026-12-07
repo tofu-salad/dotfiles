@@ -16,17 +16,6 @@ in
 
     services.gnome.localsearch.enable = true;
 
-    programs.dconf.profiles.user.databases = [
-      {
-        lockAll = true;
-        settings = {
-          "org/gnome/desktop/interface" = {
-            color-scheme = "prefer-dark";
-          };
-        };
-      }
-    ];
-
     qt = {
       enable = true;
       platformTheme = "qt5ct";

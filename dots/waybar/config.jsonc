@@ -21,6 +21,9 @@
         "wireplumber": {
                 "on-click": "pwvucontrol"
         },
+        "tray": {
+                "spacing": 6
+        },
         "image#search": {
                 "exec": "$HOME/.config/waybar/scripts/search-icon.sh",
                 "interval": "once",

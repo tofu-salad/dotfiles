@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -44,8 +45,34 @@ let
         value = mk name;
       }) names
     );
-in
 
+  papirus = pkgs.papirus-icon-theme;
+
+  # Papirus-Dark ships no NetworkManager panel icons, so borrow them from
+  # Papirus (they use currentColor and are light enough for a dark bar).
+  papirusDarkNm = pkgs.runCommand "papirus-dark-nm" { } ''
+    mkdir -p $out/share/icons/Papirus-Dark-NM
+    cat > $out/share/icons/Papirus-Dark-NM/index.theme <<EOF
+    [Icon Theme]
+    Name=Papirus-Dark-NM
+    Comment=Papirus-Dark with NetworkManager panel icons
+    Inherits=Papirus-Dark,Papirus,hicolor
+    EOF
+
+    for size in 16x16 22x22 24x24; do
+      mkdir -p $out/share/icons/Papirus-Dark-NM/$size/panel
+      ln -s ${papirus}/share/icons/Papirus/$size/panel/nm-*.svg $out/share/icons/Papirus-Dark-NM/$size/panel/
+    done
+  '';
+
+  tiling =
+    osConfig != null
+    && lib.any (desktop: lib.attrByPath [ "desktop" desktop "enable" ] false osConfig) [
+      "sway"
+      "niri"
+      "hyprland"
+    ];
+in
 {
   home = {
     username = lib.mkDefault "tofu";
@@ -55,6 +82,19 @@ in
 
   programs.home-manager.enable = true;
   programs.direnv.enable = true;
+
+  gtk = lib.mkIf tiling {
+    enable = true;
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
+    iconTheme = {
+      name = "Papirus-Dark-NM";
+      package = papirusDarkNm;
+    };
+    colorScheme = "dark";
+  };
 
   home.pointerCursor = {
     name = "Adwaita";

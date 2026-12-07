@@ -148,7 +148,7 @@ in
         partOf = [ "graphical-session.target" ];
         after = [ "graphical-session.target" ];
         serviceConfig = {
-          ExecStart = "${pkgs.udiskie}/bin/udiskie --tray";
+          ExecStart = "${pkgs.udiskie}/bin/udiskie --appindicator --smart-tray";
           Restart = "on-failure";
         };
       };
