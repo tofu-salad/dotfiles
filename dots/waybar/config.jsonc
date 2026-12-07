@@ -15,7 +15,11 @@
                 "format-disconnected": "",
                 "tooltip-format-ethernet": "{ifname}",
                 "tooltip-format-wifi": "{essid} ({signalStrength}%)",
-                "tooltip-format-disconnected": "disconnected"
+                "tooltip-format-disconnected": "disconnected",
+                "on-click": "nm-connection-editor"
+        },
+        "wireplumber": {
+                "on-click": "pwvucontrol"
         },
         "image#search": {
                 "exec": "$HOME/.config/waybar/scripts/search-icon.sh",

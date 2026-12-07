@@ -96,6 +96,17 @@ in
         };
       };
 
+      network-manager-applet = {
+        description = "Network Manager applet";
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
+          Restart = "on-failure";
+        };
+      };
+
       polkit-gnome-authentication-agent-1 = {
         description = "polkit-gnome-authentication-agent-1";
         wantedBy = [ "graphical-session.target" ];
